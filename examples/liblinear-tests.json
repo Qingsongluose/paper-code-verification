@@ -1,0 +1,86 @@
+[
+  {
+    "case": "control",
+    "expected_failure_type": "none",
+    "observed_failure_type": "none",
+    "execution": {
+      "build_exit_code": 0,
+      "run_exit_code": 0,
+      "timed_out": false,
+      "build_seconds": 1.563,
+      "run_seconds": 0.539
+    },
+    "passed": true
+  },
+  {
+    "case": "build_failure",
+    "expected_failure_type": "build_failure",
+    "observed_failure_type": "build_failure",
+    "execution": {
+      "build_exit_code": 1,
+      "run_exit_code": null,
+      "timed_out": false,
+      "build_seconds": 1.393,
+      "run_seconds": 0.0
+    },
+    "passed": true
+  },
+  {
+    "case": "run_failure",
+    "expected_failure_type": "run_failure",
+    "observed_failure_type": "run_failure",
+    "execution": {
+      "build_exit_code": 0,
+      "run_exit_code": 7,
+      "timed_out": false,
+      "build_seconds": 1.437,
+      "run_seconds": 0.628
+    },
+    "passed": true
+  },
+  {
+    "case": "timeout",
+    "expected_failure_type": "timeout",
+    "observed_failure_type": "timeout",
+    "execution": {
+      "build_exit_code": 0,
+      "run_exit_code": 137,
+      "timed_out": true,
+      "build_seconds": 1.493,
+      "run_seconds": 10.289
+    },
+    "passed": true
+  },
+  {
+    "case": "missing_output",
+    "expected_failure_type": "missing_artifact",
+    "observed_failure_type": "missing_artifact",
+    "execution": {
+      "build_exit_code": 0,
+      "run_exit_code": 0,
+      "timed_out": false,
+      "build_seconds": 1.399,
+      "run_seconds": 0.691
+    },
+    "passed": true
+  },
+  {
+    "case": "invalid_output",
+    "expected_failure_type": "invalid_artifact",
+    "observed_failure_type": "invalid_artifact",
+    "execution": {
+      "build_exit_code": 0,
+      "run_exit_code": 0,
+      "timed_out": false,
+      "build_seconds": 1.566,
+      "run_seconds": 0.686
+    },
+    "passed": true
+  },
+  {
+    "case": "invalid_plan",
+    "expected_failure_type": "plan_rejected",
+    "observed_failure_type": "plan_rejected",
+    "passed": true
+  }
+]

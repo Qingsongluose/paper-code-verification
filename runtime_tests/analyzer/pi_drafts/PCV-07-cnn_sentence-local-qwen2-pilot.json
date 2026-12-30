@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "pi_agent_analysis_pilot",
+  "review_required": true,
+  "approved_for_execution": false,
+  "created_at": "2026-09-30",
+  "repository": {
+    "project": "CNN_sentence",
+    "local_path": "runtime_tests/repos/CNN_sentence",
+    "revision": "23e0e1f7355705bb083043fda05c031b15acb38c"
+  },
+  "agent_runtime": {
+    "agent": "Pi Coding Agent 0.99.1",
+    "provider": "ollama",
+    "model": "qwen2:7b-instruct",
+    "session_persisted": false,
+    "allowed_tools": ["read", "grep", "find", "ls"],
+    "disallowed_capabilities": ["powershell", "bash", "edit", "write", "Docker execution"]
+  },
+  "prompt_template": "runtime_tests/analyzer/pi_prompts/read_only_repository_analysis.txt",
+  "agent_output": {
+    "primary_languages": ["Python"],
+    "dependency_or_build_files": [
+      {"file": "process_data.py", "evidence_file": "process_data.py", "evidence_quote": "import numpy as np"},
+      {"file": "conv_net_sentence.py", "evidence_file": "conv_net_sentence.py", "evidence_quote": "from keras.models import Sequential"}
+    ],
+    "observed_install_or_build_commands": [
+      {"command": "pip install numpy", "evidence_file": "README.md", "evidence_quote": "Install the following libraries: numpy, keras"},
+      {"command": "pip install tensorflow", "evidence_file": "README.md", "evidence_quote": "We recommend installing TensorFlow for GPU acceleration"}
+    ],
+    "candidate_bounded_smoke_test": null,
+    "required_materials": {"Data": "from process_data import load_data", "Model": "from conv_net_sentence import create_sentence_cnn_model"},
+    "unresolved_items": ["No information on a specific bounded smoke test that can be executed with the available evidence.", "The confidence level is not provided for the bounded smoke test."]
+  },
+  "human_review": {
+    "status": "not_approved",
+    "findings": [
+      "The agent correctly identified Python, but its quoted README statements about Keras and TensorFlow do not exist in this repository.",
+      "The README explicitly states Python 2.7 and Theano 0.7, then documents python process_data.py path and CPU training commands using THEANO_FLAGS. Those requirements were missed.",
+      "The agent appropriately returned no bounded smoke test, but its unsupported dependency claims make the entire draft unsuitable for execution.",
+      "The known verification configuration remains a human-reviewed partial-run test: preprocessing creates mr.p, then a bounded legacy-Theano training attempt is allowed to time out after 180 seconds."
+    ]
+  }
+}

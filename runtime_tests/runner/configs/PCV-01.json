@@ -1,0 +1,29 @@
+{
+  "paper_code_id": "PCV-01",
+  "project": "LIBLINEAR",
+  "repository_path": "../runtime_tests/repos/liblinear",
+  "repository_url": "https://github.com/cjlin1/liblinear.git",
+  "revision": "491c9f1188b97ba70847c70a68be363d186ddf9d",
+  "dockerfile": "runtime_tests/docker/liblinear/Dockerfile",
+  "image": "capstone-liblinear:automated",
+  "base_image": "debian:bookworm-slim",
+  "dependencies": ["build-essential", "ca-certificates"],
+  "resource_limits": {
+    "cpus": 1,
+    "memory_mb": 512,
+    "pids": 128,
+    "network": "none",
+    "timeout_seconds": 180
+  },
+  "container_command": "./train heart_scale /evidence/heart_scale.model && ./predict heart_scale /evidence/heart_scale.model /evidence/predictions.txt",
+  "stdout_checks": [
+    "Accuracy = 84.4444% (228/270)"
+  ],
+  "required_artifacts": [
+    {"name": "heart_scale.model", "observation": "LIBLINEAR model produced by the repository training command"},
+    {"name": "predictions.txt", "observation": "Predictions produced for the repository heart_scale dataset"}
+  ],
+  "modifications": [
+    {"kind": "none", "description": "No source compatibility changes are required."}
+  ]
+}

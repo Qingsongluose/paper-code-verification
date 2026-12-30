@@ -1,0 +1,16 @@
+{
+  "paper_code_id": "PCV-03",
+  "project": "GloVe",
+  "repository_path": "../runtime_tests/repos/GloVe",
+  "repository_url": "https://github.com/stanfordnlp/GloVe.git",
+  "revision": "52f7dbc512be3f72e9c11e7cbb19dfdfa4651e9c",
+  "dockerfile": "runtime_tests/docker/glove/Dockerfile",
+  "image": "capstone-glove:automated",
+  "base_image": "debian:bookworm-slim",
+  "dependencies": ["build-essential"],
+  "resource_limits": {"cpus": 1, "memory_mb": 512, "pids": 128, "network": "none", "timeout_seconds": 180},
+  "container_command": "./build/vocab_count -min-count 1 -verbose 0 < smoke_corpus.txt > /tmp/smoke.vocab && ./build/cooccur -memory 1.0 -vocab-file /tmp/smoke.vocab -verbose 0 -window-size 5 < smoke_corpus.txt > /tmp/smoke.cooccurrence.bin && ./build/shuffle -memory 1.0 -verbose 0 < /tmp/smoke.cooccurrence.bin > /tmp/smoke.cooccurrence.shuf.bin && ./build/glove -save-file /evidence/smoke-vectors -threads 1 -input-file /tmp/smoke.cooccurrence.shuf.bin -x-max 10 -iter 10 -vector-size 10 -binary 0 -vocab-file /tmp/smoke.vocab -verbose 0 && printf 'VOCAB_LINES=' && wc -l < /tmp/smoke.vocab && printf 'VECTOR_LINES=' && wc -l < /evidence/smoke-vectors.txt",
+  "stdout_checks": ["VOCAB_LINES=13", "VECTOR_LINES=14"],
+  "required_artifacts": [{"name": "smoke-vectors.txt", "observation": "Ten-dimensional vectors for the 13-entry vocabulary plus the GloVe <unk> vector"}],
+  "modifications": [{"kind": "test_material", "description": "Used the local 12-line corpus embedded in the Docker image."}, {"kind": "test_scope", "description": "Used 10 training iterations and 10-dimensional vectors."}]
+}

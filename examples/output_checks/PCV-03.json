@@ -1,0 +1,23 @@
+{
+  "status": "checked",
+  "artifact_checks_passed": true,
+  "checks": [
+    {
+      "check": "Vector rows and finite components",
+      "passed": true,
+      "detail": {
+        "rows": 14,
+        "expected": 14,
+        "dimensions": 2
+      }
+    }
+  ],
+  "execution_outcome": "success",
+  "execution": {
+    "build_exit_code": 0,
+    "run_exit_code": 0,
+    "timed_out": false,
+    "build_seconds": 174.234,
+    "run_seconds": 0.688
+  }
+}

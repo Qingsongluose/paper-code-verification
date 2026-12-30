@@ -1,0 +1,19 @@
+{
+  "status": "checked",
+  "artifact_checks_passed": false,
+  "checks": [
+    {
+      "check": "Read expected artifact",
+      "passed": false,
+      "detail": "[Errno 2] No such file or directory: 'runtime_tests\\\\workflow\\\\interactive_tasks\\\\seven-catalog-2026-10-22\\\\PCV-04\\\\runs\\\\PCV-04-2026-10-22T025407Z\\\\artifacts\\\\smoke_model.vec'"
+    }
+  ],
+  "execution_outcome": "failed",
+  "execution": {
+    "build_exit_code": 0,
+    "run_exit_code": 134,
+    "timed_out": false,
+    "build_seconds": 8.359,
+    "run_seconds": 2.406
+  }
+}

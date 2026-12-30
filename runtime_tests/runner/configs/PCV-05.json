@@ -1,0 +1,16 @@
+{
+  "paper_code_id": "PCV-05",
+  "project": "DeepWalk",
+  "repository_path": "../runtime_tests/repos/deepwalk",
+  "repository_url": "https://github.com/phanein/deepwalk.git",
+  "revision": "6e6dff245e4692e9bea47e9017c1034e51afbf29",
+  "dockerfile": "runtime_tests/docker/deepwalk/Dockerfile",
+  "image": "capstone-deepwalk:automated",
+  "base_image": "python:3.11-slim-bookworm",
+  "dependencies": ["numpy==1.26.4", "scipy==1.12.0", "gensim==4.3.3", "networkx==2.8.8", "psutil==5.9.8", "six==1.16.0"],
+  "resource_limits": {"cpus": 1, "memory_mb": 512, "pids": 128, "network": "none", "timeout_seconds": 180},
+  "container_command": "deepwalk --input example_graphs/karate.adjlist --output /evidence/karate.embeddings --format adjlist --workers 1 --number-walks 10 --walk-length 40 --representation-size 32 --window-size 5 --seed 42 && printf 'EMBEDDING_LINES=' && wc -l < /evidence/karate.embeddings",
+  "stdout_checks": ["EMBEDDING_LINES=35"],
+  "required_artifacts": [{"name": "karate.embeddings", "observation": "Thirty-four node embeddings with 32 dimensions plus the word2vec header"}],
+  "modifications": [{"kind": "compatibility", "description": "Moved Iterable and Mapping imports to collections.abc."}, {"kind": "compatibility", "description": "Renamed the Gensim Word2Vec size argument to vector_size."}]
+}

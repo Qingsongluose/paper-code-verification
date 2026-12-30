@@ -1,0 +1,47 @@
+{
+  "status": "checked",
+  "artifact_checks_passed": true,
+  "checks": [
+    {
+      "check": "Execution stayed within time budget",
+      "passed": true,
+      "detail": {
+        "seconds": 39.04,
+        "limit_seconds": 180
+      }
+    },
+    {
+      "check": "Preprocessing artifact retained",
+      "passed": true,
+      "detail": {
+        "bytes": 16164252,
+        "contents_deserialized": false
+      }
+    },
+    {
+      "check": "Completed training and validation",
+      "passed": true,
+      "detail": [
+        "4.53",
+        "50.40",
+        "48.00"
+      ]
+    },
+    {
+      "check": "Finite fold-zero test result",
+      "passed": true,
+      "detail": {
+        "test_score": 0.5,
+        "metric_scope": "Small input execution check"
+      }
+    }
+  ],
+  "execution_outcome": "success_with_modifications",
+  "execution": {
+    "build_exit_code": 0,
+    "run_exit_code": 0,
+    "timed_out": false,
+    "build_seconds": 2.206,
+    "run_seconds": 39.04
+  }
+}

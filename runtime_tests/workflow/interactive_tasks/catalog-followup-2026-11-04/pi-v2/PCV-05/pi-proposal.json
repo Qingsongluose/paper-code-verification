@@ -1,0 +1,61 @@
+{
+  "draft": {
+    "steps": [
+      {
+        "argv": [
+          "deepwalk",
+          "--format",
+          "adjlist",
+          "--input",
+          "example_graphs/karate.adjlist",
+          "--output",
+          "/evidence/karate.embeddings",
+          "--workers",
+          "1",
+          "--number-walks",
+          "1",
+          "--walk-length",
+          "5",
+          "--representation-size",
+          "2",
+          "--window-size",
+          "2",
+          "--seed",
+          "42"
+        ],
+        "env": {},
+        "stdin": null,
+        "stdout": null
+      }
+    ],
+    "expected_outputs": [
+      "karate.embeddings"
+    ],
+    "adaptation_reason": "Minimal smoke-run parameters chosen within bounds (1 walk, length 5, 2-dim embeddings, window 2) to stay within 1 CPU / 512 MB / 180 s limits; uses the bundled karate.adjlist example graph rather than a large dataset, so paper results are not reproduced.",
+    "evidence": [
+      {
+        "evidence_id": "README.rst:L11",
+        "evidence_quote": "    ``$deepwalk --input example_graphs/karate.adjlist --output karate.embeddings``"
+      },
+      {
+        "evidence_id": "deepwalk/__main__.py:L75",
+        "evidence_quote": "    model = Word2Vec(walks, size=args.representation_size, window=args.window_size, min_count=0, sg=1, hs=1, workers=args.workers)"
+      },
+      {
+        "evidence_id": "deepwalk/__main__.py:L98",
+        "evidence_quote": "  model.wv.save_word2vec_format(args.output)"
+      }
+    ],
+    "unresolved_items": [
+      "Gensim Word2Vec size argument was renamed to vector_size by the compatibility patch; the CLI --representation-size flag remains unchanged but maps internally to vector_size",
+      "--seed argument is consumed in source (line 73) but its parser definition is not visible in the provided excerpt"
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "attempt_count": 2,
+  "stop_reason": "passed",
+  "elapsed_seconds": 612.563
+}

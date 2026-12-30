@@ -1,0 +1,16 @@
+{
+  "paper_code_id": "PCV-07",
+  "project": "CNN_sentence",
+  "repository_path": "../runtime_tests/repos/CNN_sentence",
+  "repository_url": "https://github.com/yoonkim/CNN_sentence.git",
+  "revision": "23e0e1f7355705bb083043fda05c031b15acb38c",
+  "dockerfile": "runtime_tests/docker/cnn_sentence/Dockerfile",
+  "image": "capstone-cnn-sentence:automated",
+  "base_image": "python:2.7-slim",
+  "dependencies": ["numpy==1.16.6", "scipy==1.2.3", "Theano==0.7.0"],
+  "resource_limits": {"cpus": 1, "memory_mb": 512, "pids": 128, "network": "none", "timeout_seconds": 180},
+  "container_command": "python process_data.py empty-word2vec.bin && cp mr.p /evidence/mr.p && printf 'PREPROCESSING_COMPLETE=1\\n' && THEANO_FLAGS=mode=FAST_COMPILE,device=cpu,floatX=float32,linker=py python conv_net_sentence.py -nonstatic -rand",
+  "stdout_checks": ["PREPROCESSING_COMPLETE=1"],
+  "required_artifacts": [{"name": "mr.p", "observation": "Preprocessed movie-review dataset used by the legacy training script"}],
+  "modifications": [{"kind": "compatibility", "description": "Replaced the pandas-only maximum-length calculation with a direct list maximum."}, {"kind": "test_scope", "description": "Reduced the experiment to one fold and one epoch."}, {"kind": "test_material", "description": "Used an empty local word2vec header so unknown words receive random vectors without a large external download."}]
+}

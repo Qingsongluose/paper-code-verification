@@ -1,0 +1,77 @@
+{
+  "draft": {
+    "steps": [
+      {
+        "argv": [
+          "python",
+          "process_data.py",
+          "empty-word2vec.bin"
+        ],
+        "env": {},
+        "stdin": null,
+        "stdout": null
+      },
+      {
+        "argv": [
+          "cp",
+          "mr.p",
+          "/evidence/mr.p"
+        ],
+        "env": {},
+        "stdin": null,
+        "stdout": null
+      },
+      {
+        "argv": [
+          "python",
+          "conv_net_sentence.py",
+          "-nonstatic",
+          "-rand"
+        ],
+        "env": {
+          "THEANO_FLAGS": "mode=FAST_RUN,device=cpu,floatX=float32,linker=cvm"
+        },
+        "stdin": null,
+        "stdout": null
+      }
+    ],
+    "expected_outputs": [
+      "mr.p"
+    ],
+    "adaptation_reason": "Scope reduced to one preprocessing step and one training run using a dummy empty word2vec header (zero-word vocabulary) instead of the full GoogleNews binary. All words in the MR dataset become 'unknown' and receive random vectors, so results are not comparable to paper numbers. Theano flags adjusted for CPU-only, single-epoch execution within the 180s wall-time bound. Application review selects the tested 334-row fixture and C execution policy; commands are reused from the saved Pi draft.",
+    "evidence": [
+      {
+        "evidence_id": "README.md:L18",
+        "evidence_quote": "python process_data.py path"
+      },
+      {
+        "evidence_id": "README.md:L32",
+        "evidence_quote": "THEANO_FLAGS=mode=FAST_RUN,device=cpu,floatX=float32 python conv_net_sentence.py -nonstatic -rand"
+      },
+      {
+        "evidence_id": "README.md:L22",
+        "evidence_quote": "This will create a pickle object called `mr.p` in the same folder, which contains the dataset"
+      },
+      {
+        "evidence_id": "process_data.py:L144",
+        "evidence_quote": "cPickle.dump([revs, W, W2, word_idx_map, vocab], open(\"mr.p\", \"wb\"))"
+      },
+      {
+        "evidence_id": "README.md:L8",
+        "evidence_quote": "Code is written in Python (2.7) and requires Theano (0.7)."
+      }
+    ],
+    "unresolved_items": [
+      "Empty word2vec header contains zero pretrained vectors; all dataset tokens receive random initialization, so the experiment validates data pipeline correctness rather than model performance.",
+      "512 MB RAM may be tight for loading the Theano graph and MR dataset pickles; training may not complete a full epoch within the 180 s limit.",
+      "Theano 0.7.0 may emit deprecation warnings on Python 2.7-slim if its internal numpy calls assume newer API; execution may still proceed if compatibility modifications in the base image hold."
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "attempt_count": 3,
+  "stop_reason": "passed",
+  "elapsed_seconds": 386.219
+}

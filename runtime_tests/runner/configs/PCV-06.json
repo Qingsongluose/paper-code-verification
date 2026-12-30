@@ -1,0 +1,16 @@
+{
+  "paper_code_id": "PCV-06",
+  "project": "node2vec",
+  "repository_path": "../runtime_tests/repos/node2vec",
+  "repository_url": "https://github.com/aditya-grover/node2vec.git",
+  "revision": "883241e825e1473ef9916ac79f6686f5ef6b1603",
+  "dockerfile": "runtime_tests/docker/node2vec/Dockerfile",
+  "image": "capstone-node2vec:automated",
+  "base_image": "python:3.11-slim-bookworm",
+  "dependencies": ["numpy==1.26.4", "scipy==1.12.0", "gensim==4.3.3", "networkx==2.8.8"],
+  "resource_limits": {"cpus": 1, "memory_mb": 512, "pids": 128, "network": "none", "timeout_seconds": 180},
+  "container_command": "python src/main.py --input graph/karate.edgelist --output /evidence/karate.emb --dimensions 32 --walk-length 40 --num-walks 10 --window-size 5 --iter 1 --workers 1 && printf 'EMBEDDING_LINES=' && wc -l < /evidence/karate.emb",
+  "stdout_checks": ["EMBEDDING_LINES=35"],
+  "required_artifacts": [{"name": "karate.emb", "observation": "Thirty-four node embeddings with 32 dimensions plus the word2vec header"}],
+  "modifications": [{"kind": "compatibility", "description": "Converted Python 2 syntax and lazy map objects for Python 3."}, {"kind": "compatibility", "description": "Replaced obsolete NumPy and Gensim interfaces."}, {"kind": "environment", "description": "Fixed Python and NumPy random seeds at 42."}, {"kind": "test_scope", "description": "Used one epoch and one worker."}]
+}

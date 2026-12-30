@@ -1,0 +1,70 @@
+{
+  "draft": {
+    "steps": [
+      {
+        "argv": [
+          "./fasttext",
+          "supervised",
+          "-input",
+          "smoke.train",
+          "-output",
+          "/evidence/smoke_model",
+          "-dim",
+          "2",
+          "-thread",
+          "1",
+          "-epoch",
+          "1",
+          "-bucket",
+          "100"
+        ],
+        "env": {},
+        "stdin": null,
+        "stdout": null
+      }
+    ],
+    "expected_outputs": [
+      "smoke_model.bin",
+      "smoke_model.vec"
+    ],
+    "adaptation_reason": "Single supervised training step on the embedded eight-row smoke.train corpus with minimal dimension (2), one thread, one epoch, and a small bucket count (100) to stay within the 180s wall-time, 512MB RAM, single-CPU bounds. No network access; no pretrained vectors used.",
+    "evidence": [
+      {
+        "evidence_id": "README.md:L2",
+        "evidence_quote": "[fastText](https://fasttext.cc/) is a library for efficient learning of word representations and sentence classification."
+      },
+      {
+        "evidence_id": "Makefile:L69",
+        "evidence_quote": "\t$(CXX) $(CXXFLAGS) $(OBJS) src/main.cc -o fasttext"
+      },
+      {
+        "evidence_id": "src/args.cc:L248",
+        "evidence_quote": "\"  -input              training file path\\n\""
+      },
+      {
+        "evidence_id": "src/args.cc:L249",
+        "evidence_quote": "\"  -output             output file path\\n\""
+      },
+      {
+        "evidence_id": "src/args.cc:L138",
+        "evidence_quote": "} else if (args[ai] == \"-lr\") {"
+      },
+      {
+        "evidence_id": "Makefile:L10",
+        "evidence_quote": "CXXFLAGS = -pthread -std=c++17 -march=native"
+      }
+    ],
+    "unresolved_items": [
+      "smoke.train format must be space-delimited lines with label prefixed text for supervised mode; correctness depends on the Docker-embedded test material",
+      "bucket=0 is allowed by bounds but may degenerate the hash table; chosen bucket=100 is a safe small default",
+      "the -output suffix (.bin / .vec) is appended by fastText itself; expected output names rely on that behaviour"
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "attempt_count": 1,
+  "stop_reason": "passed",
+  "elapsed_seconds": 151.281
+}

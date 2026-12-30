@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "pi_agent_analysis_pilot",
+  "review_required": true,
+  "approved_for_execution": false,
+  "created_at": "2026-09-30",
+  "repository": {
+    "project": "DeepWalk",
+    "local_path": "runtime_tests/repos/deepwalk",
+    "revision": "6e6dff245e4692e9bea47e9017c1034e51afbf29"
+  },
+  "agent_runtime": {
+    "agent": "Pi Coding Agent 0.99.1",
+    "provider": "ollama",
+    "model": "qwen2:7b-instruct",
+    "session_persisted": false,
+    "allowed_tools": ["read", "grep", "find", "ls"],
+    "disallowed_capabilities": ["powershell", "bash", "edit", "write", "Docker execution"]
+  },
+  "prompt": "Inspect only runtime_tests/repos/deepwalk/README.rst, runtime_tests/repos/deepwalk/requirements.txt, runtime_tests/repos/deepwalk/setup.py, and the repository file list. Return one JSON object only. Fields: primary_languages, dependency_or_build_files, observed_install_or_build_commands (each with command, evidence_file, evidence_quote), candidate_bounded_smoke_test (command or null, evidence_file, evidence_quote, confidence), required_materials, unresolved_items. Do not invent any file, command, executable, or result. If the README does not support a safe bounded smoke test, set command to null. Do not run commands and do not modify files.",
+  "agent_output": {
+    "primary_languages": ["Python"],
+    "dependency_or_build_files": ["requirements.txt"],
+    "observed_install_or_build_commands": [{"command": "pip install -r requirements.txt", "evidence_file": "requirements.txt", "evidence_quote": "numpy\\nscipy\\nnetworkx\\ntensorflow\\npandas\\nsklearn\\n"}],
+    "candidate_bounded_smoke_test": {"command": "python setup.py test", "evidence_file": "setup.py", "evidence_quote": "from setuptools import setup, find_packages\\n", "confidence": "moderate"},
+    "required_materials": ["Python 3.6 or higher", "Pip"],
+    "unresolved_items": null
+  },
+  "human_review": {
+    "status": "not_approved",
+    "findings": [
+      "The README explicitly supports pip install -r requirements.txt and python setup.py install; the agent's quoted dependency list does not match the actual requirements.txt file.",
+      "The setup.py import statement does not document a test command. Therefore python setup.py test has no source evidence and cannot be approved.",
+      "The README documents deepwalk --input example_graphs/karate.adjlist --output karate.embeddings as an example command. The verified bounded workflow uses that example with fixed small parameters and a separate compatibility record.",
+      "The agent output is retained only to improve the prompt and must not be passed to the Docker runner."
+    ]
+  }
+}

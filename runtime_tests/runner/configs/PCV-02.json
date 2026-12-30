@@ -1,0 +1,16 @@
+{
+  "paper_code_id": "PCV-02",
+  "project": "Barnes-Hut t-SNE",
+  "repository_path": "../runtime_tests/repos/bhtsne",
+  "repository_url": "https://github.com/lvdmaaten/bhtsne.git",
+  "revision": "cd619e6c186b909a2d8ed26fbf0b1afec770f43d",
+  "dockerfile": "runtime_tests/docker/bhtsne/Dockerfile",
+  "image": "capstone-bhtsne:automated",
+  "base_image": "python:3.11-slim",
+  "dependencies": ["g++", "numpy==1.26.4"],
+  "resource_limits": {"cpus": 1, "memory_mb": 512, "pids": 128, "network": "none", "timeout_seconds": 180},
+  "container_command": "python -c \"import numpy as np; x=np.arange(120,dtype=float).reshape(30,4); np.savetxt('/tmp/synthetic.tsv',x,delimiter='\\t')\" && python bhtsne.py --no_pca -d 2 -p 5 -r 42 -m 200 -i /tmp/synthetic.tsv -o /evidence/embedding.tsv && printf 'EMBEDDING_ROWS=' && wc -l < /evidence/embedding.tsv && printf 'EMBEDDING_COLUMNS=' && awk -F '\\t' 'NR==1{print NF}' /evidence/embedding.tsv",
+  "stdout_checks": ["EMBEDDING_ROWS=30", "EMBEDDING_COLUMNS=2"],
+  "required_artifacts": [{"name": "embedding.tsv", "observation": "Thirty two-dimensional embeddings generated from deterministic synthetic input"}],
+  "modifications": [{"kind": "test_material", "description": "Used a deterministic synthetic 30-by-4 input matrix."}]
+}

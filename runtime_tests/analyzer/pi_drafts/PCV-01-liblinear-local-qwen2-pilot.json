@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "pi_agent_analysis_pilot",
+  "review_required": true,
+  "approved_for_execution": false,
+  "created_at": "2026-09-30",
+  "repository": {
+    "project": "LIBLINEAR",
+    "local_path": "runtime_tests/repos/liblinear",
+    "revision": "491c9f1188b97ba70847c70a68be363d186ddf9d"
+  },
+  "agent_runtime": {
+    "agent": "Pi Coding Agent 0.99.1",
+    "provider": "ollama",
+    "model": "qwen2:7b-instruct",
+    "session_persisted": false,
+    "allowed_tools": ["read", "grep", "find", "ls"],
+    "disallowed_capabilities": ["powershell", "bash", "edit", "write", "Docker execution"]
+  },
+  "prompt": "Read runtime_tests/repos/liblinear/README and runtime_tests/repos/liblinear/Makefile. Return JSON only with primary_language, dependency_or_build_files, candidate_build_command, candidate_smoke_test_command, expected_outputs, and risks_or_uncertainties. Do not run any command and do not modify files.",
+  "agent_output": {
+    "primary_language": "C++",
+    "dependency_or_build_files": ["runtime_tests/repos/liblinear/Makefile"],
+    "candidate_build_command": "make",
+    "candidate_smoke_test_command": "./linear_tests && ./liblinear",
+    "expected_outputs": ["linear_tests executed successfully", "liblinear compiled and running without errors"],
+    "risks_or_uncertainties": ["Dependencies on specific compilers or tools may affect build", "Compiler optimization flags could change output", "Memory leak or buffer overflow issues in C++ code", "Incompatibility with newer versions of libraries"]
+  },
+  "human_review": {
+    "status": "not_approved",
+    "findings": [
+      "The repository contains both C and C++ source files; labeling it only C++ is incomplete.",
+      "The proposed smoke-test command does not match the repository README or the already verified PCV-01 workflow.",
+      "The verified bounded workflow is ./train heart_scale /evidence/heart_scale.model followed by ./predict heart_scale /evidence/heart_scale.model /evidence/predictions.txt.",
+      "The agent output is retained as a pilot artifact only and must not be passed to the Docker runner."
+    ]
+  }
+}

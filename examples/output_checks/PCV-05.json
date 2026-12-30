@@ -1,0 +1,56 @@
+{
+  "status": "checked",
+  "artifact_checks_passed": true,
+  "checks": [
+    {
+      "check": "Execution stayed within time budget",
+      "passed": true,
+      "detail": {
+        "seconds": 2.475,
+        "limit_seconds": 180
+      }
+    },
+    {
+      "check": "Vector header dimension",
+      "passed": true,
+      "detail": {
+        "header": [
+          "34",
+          "2"
+        ],
+        "requested_dimension": 2
+      }
+    },
+    {
+      "check": "34 karate nodes",
+      "passed": true,
+      "detail": 34
+    },
+    {
+      "check": "Each karate node has one vector",
+      "passed": true,
+      "detail": {
+        "unique_nodes": 34,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "check": "Vector rows and finite components",
+      "passed": true,
+      "detail": {
+        "rows": 34,
+        "expected": 34,
+        "dimensions": 2
+      }
+    }
+  ],
+  "execution_outcome": "success_with_modifications",
+  "execution": {
+    "build_exit_code": 0,
+    "run_exit_code": 0,
+    "timed_out": false,
+    "build_seconds": 59.234,
+    "run_seconds": 2.475
+  }
+}

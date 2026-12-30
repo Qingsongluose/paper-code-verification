@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "repository_analysis_draft",
+  "review_required": true,
+  "project": "DeepWalk",
+  "repository": {
+    "local_path": "runtime_tests\\repos\\deepwalk",
+    "url": "https://github.com/phanein/deepwalk.git",
+    "revision": "6e6dff245e4692e9bea47e9017c1034e51afbf29"
+  },
+  "observed": {
+    "readme": "README.rst",
+    "dependency_files": [
+      "requirements.txt",
+      "setup.py",
+      "Makefile"
+    ],
+    "languages": [
+      {
+        "language": "Python",
+        "files": 10
+      }
+    ],
+    "entry_file_candidates": [
+      "setup.py",
+      "Makefile"
+    ],
+    "readme_command_candidates": [
+      {
+        "command": "deepwalk --format mat --input example_graphs/blogcatalog.mat",
+        "category": "run_or_evaluate",
+        "source_line": 49
+      },
+      {
+        "command": "python example_graphs/scoring.py --emb example_graphs/blogcatalog.embeddings",
+        "category": "run_or_evaluate",
+        "source_line": 58
+      },
+      {
+        "command": "pip install -r requirements.txt",
+        "category": "install_or_build",
+        "source_line": 80
+      },
+      {
+        "command": "python setup.py install",
+        "category": "install_or_build",
+        "source_line": 87
+      }
+    ]
+  },
+  "draft": {
+    "resource_limits": {
+      "cpus": 1,
+      "memory_mb": 512,
+      "pids": 128,
+      "network": "none",
+      "timeout_seconds": 180
+    },
+    "environment_hints": [
+      "Python dependencies detected",
+      "native build files or C/C++ sources detected"
+    ],
+    "environment_suggestions": [
+      "Start from a pinned python:<version>-slim image after checking supported interpreter versions.",
+      "Consider a Debian or Ubuntu base image with build-essential and the documented compiler toolchain."
+    ],
+    "command_confidence": "medium",
+    "recommended_next_step": "Review the README command candidates, choose a bounded smoke-test command, then create a Dockerfile and runner configuration."
+  },
+  "limitations": [
+    "This draft is produced from static repository inspection and does not execute code.",
+    "A human reviewer must confirm the selected base image, dependencies, smoke-test command, outputs, and any source modifications."
+  ]
+}

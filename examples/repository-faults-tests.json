@@ -1,0 +1,42 @@
+[
+  {
+    "repository": "Barnes-Hut t-SNE",
+    "mode": "saved_output_mutation",
+    "passed": true,
+    "change": "Remove the last coordinate row",
+    "control_passed": true
+  },
+  {
+    "repository": "fastText",
+    "mode": "saved_output_mutation",
+    "passed": true,
+    "change": "Replace one vector component with NaN",
+    "control_passed": true
+  },
+  {
+    "repository": "DeepWalk",
+    "mode": "saved_output_mutation",
+    "passed": true,
+    "change": "Replace one node ID with the next node ID",
+    "control_passed": true
+  },
+  {
+    "repository": "node2vec",
+    "mode": "saved_output_mutation",
+    "passed": true,
+    "change": "Remove one vector component",
+    "control_passed": true
+  },
+  {
+    "repository": "GloVe",
+    "mode": "real_Docker_execution",
+    "passed": true,
+    "control_passed": null
+  },
+  {
+    "repository": "CNN_sentence",
+    "mode": "real_Docker_execution",
+    "passed": true,
+    "control_passed": null
+  }
+]

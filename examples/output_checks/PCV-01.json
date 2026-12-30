@@ -1,0 +1,19 @@
+{
+  "status": "checked",
+  "artifact_checks_passed": true,
+  "checks": [
+    {
+      "check": "LIBLINEAR model header",
+      "passed": true,
+      "detail": "Header and weight section present"
+    }
+  ],
+  "execution_outcome": "success",
+  "execution": {
+    "build_exit_code": 0,
+    "run_exit_code": 0,
+    "timed_out": false,
+    "build_seconds": 65.625,
+    "run_seconds": 0.64
+  }
+}

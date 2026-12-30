@@ -1,0 +1,57 @@
+{
+  "draft": {
+    "steps": [
+      {
+        "argv": [
+          "python",
+          "bhtsne.py",
+          "-i",
+          "synthetic.tsv",
+          "-o",
+          "/evidence/embedding.tsv",
+          "-d",
+          "2",
+          "-p",
+          "3",
+          "-r",
+          "42",
+          "-m",
+          "100",
+          "--no_pca"
+        ],
+        "env": {},
+        "stdin": null,
+        "stdout": null
+      }
+    ],
+    "expected_outputs": [
+      "embedding.tsv"
+    ],
+    "adaptation_reason": "Scope reduced to a single smoke-test run on a deterministic 30×4 synthetic TSV instead of real high-dimensional data; the repository relies only on the Python wrapper (no separate C++ compilation needed for this run); perplexity and max_iter chosen at low values within bounds.",
+    "evidence": [
+      {
+        "evidence_id": "README.md:L69",
+        "evidence_quote": "python bhtsne.py [-h] [-d NO_DIMS] [-p PERPLEXITY] [-t THETA]"
+      },
+      {
+        "evidence_id": "README.md:L83",
+        "evidence_quote": "- `-i INPUT, --input`               INPUT: the input file, expects a TSV with the first row as the header."
+      },
+      {
+        "evidence_id": "README.md:L84",
+        "evidence_quote": "- `-o OUTPUT, --output`             OUTPUT: A TSV file having each row as the `d` dimensional embedding."
+      }
+    ],
+    "unresolved_items": [
+      "This is a smoke-test only and does not reproduce paper or benchmark results",
+      "Perplexity of 3 is below typical usage range (5–50); embeddings are for validation only"
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "attempt_count": 1,
+  "stop_reason": "passed",
+  "elapsed_seconds": 212.784
+}

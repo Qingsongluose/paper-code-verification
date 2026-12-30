@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "repository_analysis_draft",
+  "review_required": true,
+  "project": "LIBLINEAR",
+  "repository": {
+    "local_path": "runtime_tests\\repos\\liblinear",
+    "url": "https://github.com/cjlin1/liblinear.git",
+    "revision": "491c9f1188b97ba70847c70a68be363d186ddf9d"
+  },
+  "observed": {
+    "readme": "README",
+    "dependency_files": [
+      "Makefile"
+    ],
+    "languages": [
+      {
+        "language": "C",
+        "files": 12
+      },
+      {
+        "language": "C/C++",
+        "files": 5
+      },
+      {
+        "language": "Python",
+        "files": 5
+      },
+      {
+        "language": "C++",
+        "files": 2
+      },
+      {
+        "language": "MATLAB",
+        "files": 1
+      }
+    ],
+    "entry_file_candidates": [
+      "Makefile"
+    ],
+    "readme_command_candidates": [
+      {
+        "command": "train",
+        "category": "run_or_evaluate",
+        "source_line": 19
+      },
+      {
+        "command": "predict",
+        "category": "run_or_evaluate",
+        "source_line": 20
+      },
+      {
+        "command": "train heart_scale",
+        "category": "run_or_evaluate",
+        "source_line": 64
+      },
+      {
+        "command": "make",
+        "category": "install_or_build",
+        "source_line": 80
+      }
+    ]
+  },
+  "draft": {
+    "resource_limits": {
+      "cpus": 1,
+      "memory_mb": 512,
+      "pids": 128,
+      "network": "none",
+      "timeout_seconds": 180
+    },
+    "environment_hints": [
+      "native build files or C/C++ sources detected"
+    ],
+    "environment_suggestions": [
+      "Consider a Debian or Ubuntu base image with build-essential and the documented compiler toolchain."
+    ],
+    "command_confidence": "medium",
+    "recommended_next_step": "Review the README command candidates, choose a bounded smoke-test command, then create a Dockerfile and runner configuration."
+  },
+  "limitations": [
+    "This draft is produced from static repository inspection and does not execute code.",
+    "A human reviewer must confirm the selected base image, dependencies, smoke-test command, outputs, and any source modifications."
+  ]
+}

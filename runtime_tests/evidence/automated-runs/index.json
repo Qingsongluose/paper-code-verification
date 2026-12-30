@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-10-09T21:22:15.480908+08:00",
+  "latest_counts": {
+    "success": 4,
+    "success_with_modifications": 2,
+    "partial": 1
+  },
+  "latest_runs": [
+    {
+      "run_id": "PCV-01-2026-10-09T132215Z",
+      "paper_code_id": "PCV-01",
+      "project": "LIBLINEAR",
+      "tested_at": "2026-10-09",
+      "outcome": "success",
+      "result": "runtime_tests/evidence/automated-runs/PCV-01-2026-10-09T132215Z/result.json"
+    },
+    {
+      "run_id": "PCV-02-2026-09-18T003515Z",
+      "paper_code_id": "PCV-02",
+      "project": "Barnes-Hut t-SNE",
+      "tested_at": "2026-09-18",
+      "outcome": "success",
+      "result": "runtime_tests/evidence/automated-runs/PCV-02-2026-09-18T003515Z/result.json"
+    },
+    {
+      "run_id": "PCV-03-2026-09-18T003607Z",
+      "paper_code_id": "PCV-03",
+      "project": "GloVe",
+      "tested_at": "2026-09-18",
+      "outcome": "success",
+      "result": "runtime_tests/evidence/automated-runs/PCV-03-2026-09-18T003607Z/result.json"
+    },
+    {
+      "run_id": "PCV-04-2026-09-18T003523Z",
+      "paper_code_id": "PCV-04",
+      "project": "fastText",
+      "tested_at": "2026-09-18",
+      "outcome": "success",
+      "result": "runtime_tests/evidence/automated-runs/PCV-04-2026-09-18T003523Z/result.json"
+    },
+    {
+      "run_id": "PCV-05-2026-09-18T003531Z",
+      "paper_code_id": "PCV-05",
+      "project": "DeepWalk",
+      "tested_at": "2026-09-18",
+      "outcome": "success_with_modifications",
+      "result": "runtime_tests/evidence/automated-runs/PCV-05-2026-09-18T003531Z/result.json"
+    },
+    {
+      "run_id": "PCV-06-2026-09-18T003537Z",
+      "paper_code_id": "PCV-06",
+      "project": "node2vec",
+      "tested_at": "2026-09-18",
+      "outcome": "success_with_modifications",
+      "result": "runtime_tests/evidence/automated-runs/PCV-06-2026-09-18T003537Z/result.json"
+    },
+    {
+      "run_id": "PCV-07-2026-09-18T003616Z",
+      "paper_code_id": "PCV-07",
+      "project": "CNN_sentence",
+      "tested_at": "2026-09-18",
+      "outcome": "partial",
+      "result": "runtime_tests/evidence/automated-runs/PCV-07-2026-09-18T003616Z/result.json"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "PCV-01-2026-09-18T003959Z",
+      "paper_code_id": "PCV-01",
+      "project": "LIBLINEAR",
+      "tested_at": "2026-09-18",
+      "outcome": "success",
+      "result": "runtime_tests/evidence/automated-runs/PCV-01-2026-09-18T003959Z/result.json"
+    },
+    {
+      "run_id": "PCV-01-2026-10-09T132215Z",
+      "paper_code_id": "PCV-01",
+      "project": "LIBLINEAR",
+      "tested_at": "2026-10-09",
+      "outcome": "success",
+      "result": "runtime_tests/evidence/automated-runs/PCV-01-2026-10-09T132215Z/result.json"
+    },
+    {
+      "run_id": "PCV-02-2026-09-18T003515Z",
+      "paper_code_id": "PCV-02",
+      "project": "Barnes-Hut t-SNE",
+      "tested_at": "2026-09-18",
+      "outcome": "success",
+      "result": "runtime_tests/evidence/automated-runs/PCV-02-2026-09-18T003515Z/result.json"
+    },
+    {
+      "run_id": "PCV-03-2026-09-18T003607Z",
+      "paper_code_id": "PCV-03",
+      "project": "GloVe",
+      "tested_at": "2026-09-18",
+      "outcome": "success",
+      "result": "runtime_tests/evidence/automated-runs/PCV-03-2026-09-18T003607Z/result.json"
+    },
+    {
+      "run_id": "PCV-04-2026-09-18T003523Z",
+      "paper_code_id": "PCV-04",
+      "project": "fastText",
+      "tested_at": "2026-09-18",
+      "outcome": "success",
+      "result": "runtime_tests/evidence/automated-runs/PCV-04-2026-09-18T003523Z/result.json"
+    },
+    {
+      "run_id": "PCV-05-2026-09-18T003531Z",
+      "paper_code_id": "PCV-05",
+      "project": "DeepWalk",
+      "tested_at": "2026-09-18",
+      "outcome": "success_with_modifications",
+      "result": "runtime_tests/evidence/automated-runs/PCV-05-2026-09-18T003531Z/result.json"
+    },
+    {
+      "run_id": "PCV-06-2026-09-18T003537Z",
+      "paper_code_id": "PCV-06",
+      "project": "node2vec",
+      "tested_at": "2026-09-18",
+      "outcome": "success_with_modifications",
+      "result": "runtime_tests/evidence/automated-runs/PCV-06-2026-09-18T003537Z/result.json"
+    },
+    {
+      "run_id": "PCV-07-2026-09-18T003616Z",
+      "paper_code_id": "PCV-07",
+      "project": "CNN_sentence",
+      "tested_at": "2026-09-18",
+      "outcome": "partial",
+      "result": "runtime_tests/evidence/automated-runs/PCV-07-2026-09-18T003616Z/result.json"
+    }
+  ]
+}

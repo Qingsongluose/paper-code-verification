@@ -1,0 +1,15 @@
+{
+  "paper_code_id": "PCV-99",
+  "project": "Runner timeout test",
+  "repository_path": "runtime_tests/repos/liblinear",
+  "repository_url": "https://github.com/cjlin1/liblinear.git",
+  "revision": "491c9f1188b97ba70847c70a68be363d186ddf9d",
+  "dockerfile": "runtime_tests/docker/liblinear/Dockerfile",
+  "image": "capstone-liblinear:automated",
+  "base_image": "debian:bookworm-slim",
+  "dependencies": [],
+  "resource_limits": {"cpus": 1, "memory_mb": 128, "pids": 32, "network": "none", "timeout_seconds": 1},
+  "container_command": "echo partial > /evidence/partial.txt; sleep 5",
+  "required_artifacts": [{"name": "partial.txt", "observation": "Artifact written before the intentional timeout"}],
+  "modifications": [{"kind": "test_scope", "description": "Synthetic test used only to verify timeout handling."}]
+}

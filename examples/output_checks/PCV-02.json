@@ -1,0 +1,32 @@
+{
+  "status": "checked",
+  "artifact_checks_passed": true,
+  "checks": [
+    {
+      "check": "Execution stayed within time budget",
+      "passed": true,
+      "detail": {
+        "seconds": 1.332,
+        "limit_seconds": 180
+      }
+    },
+    {
+      "check": "30 rows x 2 finite coordinates",
+      "passed": true,
+      "detail": {
+        "rows": 30,
+        "columns": [
+          2
+        ]
+      }
+    }
+  ],
+  "execution_outcome": "success",
+  "execution": {
+    "build_exit_code": 0,
+    "run_exit_code": 0,
+    "timed_out": false,
+    "build_seconds": 74.431,
+    "run_seconds": 1.332
+  }
+}

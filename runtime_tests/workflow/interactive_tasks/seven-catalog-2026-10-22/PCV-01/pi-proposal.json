@@ -1,0 +1,61 @@
+{
+  "draft": {
+    "steps": [
+      {
+        "argv": [
+          "./train",
+          "heart_scale",
+          "/evidence/liblinear.model"
+        ],
+        "env": {},
+        "stdin": null,
+        "stdout": null
+      }
+    ],
+    "expected_outputs": [
+      "liblinear.model"
+    ],
+    "adaptation_reason": "Scope limited to the single ordered operation (train). No test materials were supplied, so the dataset relies on the heart_scale sample included in the LIBLINEAR distribution. The predict step and svm-scale are not part of ordered_operations and are therefore omitted. Default solver (-s 1, L2-regularized L2-loss SVC dual) and default cost (-c 1) are used since no fixed flags or switches were specified.",
+    "evidence": [
+      {
+        "evidence_id": "README:L56",
+        "evidence_quote": "After installation, there are programs `train' and `predict' for"
+      },
+      {
+        "evidence_id": "README:L64",
+        "evidence_quote": "Type `train heart_scale', and the program will read the training"
+      },
+      {
+        "evidence_id": "README:L65",
+        "evidence_quote": "data and output the model file `heart_scale.model'. If you have a test"
+      },
+      {
+        "evidence_id": "README:L101",
+        "evidence_quote": "Usage: train [options] training_set_file [model_file]"
+      },
+      {
+        "evidence_id": "train.c:L16",
+        "evidence_quote": "\t\"Usage: train [options] training_set_file [model_file]\\n\""
+      },
+      {
+        "evidence_id": "train.c:L21",
+        "evidence_quote": "\t\"        1 -- L2-regularized L2-loss support vector classification (dual)\\n\""
+      },
+      {
+        "evidence_id": "Makefile:L14",
+        "evidence_quote": "all: train predict"
+      }
+    ],
+    "unresolved_items": [
+      "No test dataset is available to exercise the predict binary; accuracy evaluation cannot be performed.",
+      "The presence and format of the heart_scale training file in the checked-out repository is assumed but not verified."
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "attempt_count": 2,
+  "stop_reason": "passed",
+  "elapsed_seconds": 591.625
+}

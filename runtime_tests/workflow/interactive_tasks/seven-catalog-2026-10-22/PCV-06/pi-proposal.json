@@ -1,0 +1,73 @@
+{
+  "draft": {
+    "steps": [
+      {
+        "argv": [
+          "python",
+          "src/main.py",
+          "--input",
+          "graph/karate.edgelist",
+          "--output",
+          "/evidence/karate.emb",
+          "--dimensions",
+          "2",
+          "--walk-length",
+          "5",
+          "--num-walks",
+          "1",
+          "--window-size",
+          "2",
+          "--iter",
+          "1",
+          "--workers",
+          "1"
+        ],
+        "env": {},
+        "stdin": null,
+        "stdout": null
+      }
+    ],
+    "expected_outputs": [
+      "karate.emb"
+    ],
+    "adaptation_reason": "Reduced dimensions to 2, walks to 1 with length 5, window to 2, and fixed workers/epochs to 1 per environment constraints (1 CPU, 512 MB, 180 s). Python 2 syntax, lazy maps, and obsolete NumPy/Gensim APIs were already patched by the application template for Python 3.11 compatibility. Random seeds seeded at 42 for reproducibility.",
+    "evidence": [
+      {
+        "evidence_id": "src/main.py:L24",
+        "evidence_quote": "\tparser.add_argument('--input', nargs='?', default='graph/karate.edgelist',"
+      },
+      {
+        "evidence_id": "src/main.py:L27",
+        "evidence_quote": "\tparser.add_argument('--output', nargs='?', default='emb/karate.emb',"
+      },
+      {
+        "evidence_id": "src/main.py:L30",
+        "evidence_quote": "\tparser.add_argument('--dimensions', type=int, default=128,"
+      },
+      {
+        "evidence_id": "src/main.py:L33",
+        "evidence_quote": "\tparser.add_argument('--walk-length', type=int, default=80,"
+      },
+      {
+        "evidence_id": "src/main.py:L36",
+        "evidence_quote": "\tparser.add_argument('--num-walks', type=int, default=10,"
+      },
+      {
+        "evidence_id": "src/main.py:L87",
+        "evidence_quote": "\tmodel = Word2Vec(walks, size=args.dimensions, window=args.window_size, min_count=0, sg=1, workers=args.workers, iter=args.iter)"
+      },
+      {
+        "evidence_id": "README.md:L29",
+        "evidence_quote": "The output file has *n+1* lines for a graph with *n* vertices. "
+      }
+    ],
+    "unresolved_items": []
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "attempt_count": 2,
+  "stop_reason": "passed",
+  "elapsed_seconds": 331.938
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paper Code Lab — Verification Workspace</title>
+  <meta name="description" content="Review Pi execution plans and verify research code in a controlled local Docker environment.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23125045'/%3E%3Cpath d='m10 20 7 7 13-15' fill='none' stroke='%23d7f57c' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="catalog.css?v=6e9522b438">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to workspace</a>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Paper Code Lab home"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 7 5 5-5 5M13 17h6"/></svg></span><span>Paper Code <strong>Lab</strong></span></a>
+    <div class="workspace-label"><span class="dot"></span> Local workspace <span class="version">v0.1</span></div>
+    <div class="nav-heading">Repositories <span id="library-count">—</span></div>
+    <button type="button" class="button manage-library" id="manage-library">Manage repositories</button>
+    <nav id="repository-list" aria-label="Repository selection"><p class="muted">Loading repositories…</p></nav>
+    <div class="sidebar-foot"><span class="eyebrow">CS495 · Capstone</span><p>Paper Code Lab</p><span class="muted">Local verification workspace</span></div>
+  </aside>
+  <div class="shell">
+    <header class="topbar"><div><span class="breadcrumb">Workspace</span><span class="slash">/</span><span id="breadcrumb-project">Verification</span></div><div class="services"><span id="docker-health" class="service">Checking Docker…</span><span id="model-health" class="service">Checking Pi model…</span></div></header>
+    <main id="main-content">
+      <section class="intro"><div><p class="eyebrow">Research tools / Code execution</p><h1>Code verification</h1><p class="intro-copy">Review a plan, run the code, inspect the results.</p></div><div class="intro-aside"><span class="large-number" id="verified-count">—<span>/7</span></span><span class="eyebrow">Repositories with saved successful runs</span><span class="muted">Based on recorded tests</span></div></section>
+      <div id="page-error" class="notice error" role="alert" hidden></div>
+      <details id="connection-help" class="connection-help" hidden><summary>Connect the school model</summary><p>Keep the SSH window open while Pi is generating a plan.</p><pre>ssh -N -L 127.0.0.1:11435:127.0.0.1:11434 YOUR_USER@YOUR_MODEL_SERVER</pre><p>Saved plans can be loaded without the model connection.</p></details>
+      <section class="project-head"><div class="project-symbol" id="project-symbol">01</div><div class="project-title"><div class="eyebrow" id="project-category">Selected repository</div><h2 id="project-name">Choose a repository</h2><p id="project-description" class="muted"></p></div><a id="repository-link" class="text-link" target="_blank" rel="noopener noreferrer">View source ↗</a></section>
+      <div class="workspace-grid">
+        <section class="work-panel" aria-labelledby="workflow-title">
+          <div class="panel-top"><h3 id="workflow-title">Run workspace</h3><span id="task-state" class="badge">Ready to plan</span></div>
+          <section id="result-section" class="result-section" hidden><div class="section-label">Verification result</div><h3 id="result-title"></h3><p id="result-reason"></p><details id="result-details"><summary>Timing and output checks</summary><div id="result-metrics" class="metrics"></div><div id="result-checks"></div></details><div id="downloads" class="downloads"></div><button id="retry-plan" class="button" hidden>Review &amp; retry this plan →</button></section>
+          <ol class="pipeline" aria-label="Workflow progress"><li data-stage="0"><b>01</b><span>Repository</span></li><li data-stage="1"><b>02</b><span>Pi plan</span></li><li data-stage="2"><b>03</b><span>Review</span></li><li data-stage="3"><b>04</b><span>Run</span></li><li data-stage="4"><b>05</b><span>Evidence</span></li></ol>
+          <div class="plan-actions"><button id="generate-plan" class="button primary">Generate with Pi <span>↗</span></button><button id="load-saved" class="button">Load saved Pi plan</button><span id="plan-action-note" class="small muted">New plans use the school model.</span></div>
+          <div id="task-notice" class="notice" role="status" hidden></div>
+          <div id="empty-workspace" class="empty-state"><div class="terminal-icon">&gt;_</div><h3>No plan selected</h3><p>Generate a plan with Pi or load a saved plan<br>to review its commands and expected output.</p><div class="empty-tags"><span>Source references</span><span>Ordered commands</span><span>Expected outputs</span></div></div>
+          <div id="task-content" hidden>
+            <details id="plan-details"><summary>Run plan and source evidence</summary><div class="task-meta"><span id="task-id"></span><span id="plan-origin"></span></div>
+            <div id="attempts" class="attempts"></div>
+            <section class="content-section"><div class="section-label"><span>01 / Run commands</span><span id="step-count"></span></div><div id="steps"></div></section>
+            <section class="content-section"><div class="section-label">02 / Expected output</div><div id="expected-files" class="file-chips"></div><p id="adaptation" class="body-copy"></p></section>
+            <section id="changes-section" class="content-section"><div class="section-label">03 / Environment &amp; changes</div><ul id="changes" class="plain-list"></ul></section>
+            <section class="content-section"><div class="section-label">04 / Source references</div><div id="references"></div><div id="questions" class="notice" hidden></div></section>
+            </details>
+            <details class="advanced"><summary>Inspect Dockerfile and structured plan</summary><h4>Dockerfile</h4><pre id="dockerfile"></pre><form id="edit-plan-form"><label for="draft-json">Plan JSON</label><textarea id="draft-json" rows="14" spellcheck="false"></textarea><label for="edit-reason">Why change this plan?</label><input id="edit-reason" placeholder="Explain the command, parameter or output change"><button class="button" type="submit" id="save-plan">Check and save changes</button><p class="small muted">Saving rechecks the plan and requires a new approval.</p></form></details>
+            <div id="review-actions" class="review-actions" hidden><div><strong>Ready for your review</strong><p>Check the commands, inputs, source changes and expected files.</p></div><button id="open-approval" class="button primary">Review &amp; run <span>→</span></button></div>
+
+            <details id="logs-section" class="advanced"><summary>Build &amp; execution logs</summary><div id="log-tabs" class="log-tabs"></div><pre id="log-output">Logs will appear when the run starts.</pre></details>
+          </div>
+        </section>
+        <aside class="right-rail">
+          <section class="rail-card"><p class="eyebrow">Execution limits</p><h3>Resources per run</h3><dl class="budget"><div><dt>CPU</dt><dd id="budget-cpu">1 core quota</dd></div><div><dt>Memory</dt><dd id="budget-memory">512 MB</dd></div><div><dt>Runtime</dt><dd id="budget-runtime">180 seconds</dd></div><div><dt>Network</dt><dd id="budget-network">Off during run</dd></div></dl><p class="small muted">Build limit: 600 seconds.<br>Pi: up to 3 attempts, 600 seconds each.</p></section>
+          <section class="rail-card history-card"><div class="section-label">Run history <span id="history-count">0</span></div><div id="task-history"><p class="muted small">Your tasks will appear here.</p></div></section>
+          <section class="rail-note"><p>Each run keeps its plan, logs and output files for inspection.</p></section>
+        </aside>
+      </div>
+      <footer><span>Paper Code Lab</span><span>Pi plans · Human review · Docker execution</span></footer>
+    </main>
+  </div>
+  <dialog id="approval-dialog"><form id="approval-form"><button type="button" id="close-approval" class="close-dialog" aria-label="Close confirmation">×</button><p class="eyebrow">Plan approval</p><h2>Approve this run?</h2><p id="approval-summary" class="body-copy"></p><div id="approval-budget" class="confirm-budget">1 CPU · 512 MB · 180s · runtime network off</div><label for="reviewer">Reviewer</label><input id="reviewer" required autocomplete="name" placeholder="Your name"><label for="review-note">What did you check?</label><textarea id="review-note" required rows="3" placeholder="Inputs, commands, environment changes and expected outputs"></textarea><div class="dialog-actions"><button id="return-plan" type="button" class="button">Return for changes</button><button id="confirm-run" class="button primary" type="submit">Approve &amp; run →</button></div><p id="approval-error" class="form-error" role="alert"></p></form></dialog>
+  <script src="catalog.js?v=original-source-1"></script>
+<dialog id="library-dialog" aria-labelledby="library-title">
+  <button type="button" class="close-dialog" aria-label="Close repository manager" onclick="this.closest('dialog').close()">×</button>
+  <h2 id="library-title">Repositories</h2>
+  <form id="repository-form">
+    <label for="repository-url">Public GitHub repository URL</label>
+    <input id="repository-url" type="url" required placeholder="https://github.com/owner/project">
+    <button class="button primary manage-library" type="submit">Load repository</button>
+  </form>
+  <p id="library-message" role="status"></p>
+  <div id="managed-list"></div>
+</dialog>
+</body>
+</html>

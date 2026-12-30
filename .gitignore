@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/
+~$*
+runtime_tests/repos/
+runtime_tests/workflow/web_tasks/
+runtime_tests/workflow/tasks.json
+runtime_tests/workflow/intake.json
+runtime_tests/workflow/interactive_tasks/PCV-UI-*/
+runtime_tests/failure_tests/
+runtime_tests/runner/tests/output/
+*.log

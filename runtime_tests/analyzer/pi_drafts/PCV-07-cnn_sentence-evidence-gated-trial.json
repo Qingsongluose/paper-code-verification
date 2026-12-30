@@ -1,0 +1,52 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "pi_agent_analysis_pilot",
+  "review_required": true,
+  "approved_for_execution": false,
+  "repository": {
+    "project": "CNN_sentence",
+    "local_path": "runtime_tests/repos/CNN_sentence"
+  },
+  "agent_runtime": {
+    "agent": "Pi Coding Agent 0.99.1",
+    "provider": "ollama",
+    "model": "qwen2:7b-instruct",
+    "allowed_tools": [],
+    "session_persisted": false
+  },
+  "allowed_evidence_files": ["README.md"],
+  "agent_output": {
+    "claims": [
+      {
+        "type": "version",
+        "value": "2.7",
+        "evidence_id": "README.md:L8",
+        "evidence_quote": "Code is written in Python (2.7) and requires Theano (0.7)."
+      },
+      {
+        "type": "language",
+        "value": "Python",
+        "evidence_id": "README.md:L1",
+        "evidence_quote": "## Convolutional Neural Networks for Sentence Classification"
+      },
+      {
+        "type": "dependency",
+        "value": "Theano (0.7)",
+        "evidence_id": "README.md:L8",
+        "evidence_quote": "Code is written in Python (2.7) and requires Theano (0.7)."
+      }
+    ],
+    "observed_install_or_build_commands": [
+      {"command": "python process_data.py path", "evidence_id": "README.md:L17"},
+      {"command": "THEANO_FLAGS=mode=FAST_RUN,device=cpu,floatX=float32 python conv_net_sentence.py", "evidence_id": "README.md:L31"},
+      {"command": "THEANO_FLAGS=mode=FAST_RUN,device=gpu,floatX=float32 python conv_net_sentence.py", "evidence_id": "README.md:L44"}
+    ],
+    "candidate_bounded_smoke_test": null,
+    "unresolved_items": [
+      {"type": "material", "description": "word2vec binary file", "evidence_id": "README.md:L10"},
+      {"type": "hyperparameters", "description": "Configuration settings", "evidence_id": "README.md:L75"},
+      {"type": "documentation", "description": "Ablation studies and performance variance", "evidence_id": "README.md:L77"},
+      {"type": "implementation", "description": "TensorFlow and Torch implementations", "evidence_id": "README.md:L63"}
+    ]
+  }
+}

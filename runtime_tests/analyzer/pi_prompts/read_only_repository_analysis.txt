@@ -1,0 +1,26 @@
+You are preparing a read-only repository-analysis draft for human review.
+
+Repository: {{REPOSITORY}}
+Line-numbered evidence pack (only these files may be cited): {{EVIDENCE_PACK}}
+
+Return exactly one JSON object. Use these fields:
+- claims: array of {type, value, evidence_id, evidence_quote}
+  Types: command, dependency, version, language, material, output.
+  Keep value as an exact substring of evidence_quote.
+- observed_install_or_build_commands: array of {command, evidence_id, evidence_quote}
+- candidate_bounded_smoke_test: {source_command, evidence_id, evidence_quote, confidence} or null
+- unresolved_items
+
+Rules:
+1. Do not run commands, modify files, create files, use Docker, or access the network.
+2. Every proposed command must be written explicitly in an allowed source line. Copy the command exactly and cite its evidence_id and exact line text. Do not put an adjusted Docker command in source_command.
+   evidence_id must include :L<number> (for example README.md:L8). A bare filename is invalid. Copy the exact source line, including punctuation, into evidence_quote; do not paraphrase it.
+   This applies to claims with type=command as well as observed_install_or_build_commands and candidate_bounded_smoke_test. Copy the WHOLE source command: keep leading environment assignments (e.g. THEANO_FLAGS=...), every argument, file path, redirection, and chain operator. Never extract only the python/program portion of a longer command.
+   Only presentation wrappers may be removed from the command field: indentation, a leading "$ " or "# " shell prompt, paired backticks, a numbered/bulleted list marker, or an explicit "Run:"/"Command:"/"Example:" label. If prose explicitly says type/run/execute followed by one backtick-quoted command, copy that full quoted command. Keep evidence_quote as the exact original source line.
+   Multiline commands, prose with multiple possible commands, and unsupported formatting must be listed in unresolved_items instead of guessed or partially extracted.
+3. Do not infer a test command from an import statement, a function name, a filename, or general project conventions.
+4. If the allowed files do not show a safe bounded smoke test, return null for candidate_bounded_smoke_test.
+5. Do not claim a language version, dependency version, output, or required material unless it is explicitly supported by an allowed source line. Put unknown items in unresolved_items.
+6. Distinguish requirements for this repository from links to other implementations. A mention of a framework in an "Other Implementations" section is not this repository's dependency.
+   Do not list a fact as unresolved if a numbered source line already states it.
+7. This is a draft only. It will not be executed until a human reviews it.

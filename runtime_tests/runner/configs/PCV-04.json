@@ -1,0 +1,16 @@
+{
+  "paper_code_id": "PCV-04",
+  "project": "fastText",
+  "repository_path": "../runtime_tests/repos/fastText",
+  "repository_url": "https://github.com/facebookresearch/fastText.git",
+  "revision": "1142dc4c4ecbc19cc16eee5cdd28472e689267e6",
+  "dockerfile": "runtime_tests/docker/fasttext/Dockerfile",
+  "image": "capstone-fasttext:automated",
+  "base_image": "debian:bookworm-slim",
+  "dependencies": ["build-essential"],
+  "resource_limits": {"cpus": 1, "memory_mb": 512, "pids": 128, "network": "none", "timeout_seconds": 180},
+  "container_command": "./fasttext supervised -input smoke.train -output /evidence/smoke-model -epoch 25 -lr 0.5 -wordNgrams 2 -dim 20 -thread 1 && ./fasttext test /evidence/smoke-model.bin smoke.test && ./fasttext predict /evidence/smoke-model.bin smoke.predict > /evidence/predictions.txt && printf 'PREDICTION_LINES=' && wc -l < /evidence/predictions.txt",
+  "stdout_checks": ["P@1", "R@1", "PREDICTION_LINES=2"],
+  "required_artifacts": [{"name": "smoke-model.bin", "observation": "Small supervised binary-classification model"}, {"name": "predictions.txt", "observation": "Two labels predicted for the local smoke-test examples"}],
+  "modifications": [{"kind": "test_material", "description": "Used the local eight-row training set and two-row test set embedded in the Docker image."}, {"kind": "test_scope", "description": "Used a 20-dimensional model and one worker thread."}]
+}

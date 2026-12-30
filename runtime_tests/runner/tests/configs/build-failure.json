@@ -1,0 +1,15 @@
+{
+  "paper_code_id": "PCV-97",
+  "project": "Runner build-failure test",
+  "repository_path": "runtime_tests/repos/liblinear",
+  "repository_url": "https://github.com/cjlin1/liblinear.git",
+  "revision": "491c9f1188b97ba70847c70a68be363d186ddf9d",
+  "dockerfile": "runtime_tests/runner/tests/fixtures/Dockerfile.build-fail",
+  "image": "capstone-runner-test:build-fail",
+  "base_image": "debian:bookworm-slim",
+  "dependencies": [],
+  "resource_limits": {"cpus": 1, "memory_mb": 128, "pids": 32, "network": "none", "timeout_seconds": 30},
+  "container_command": "true",
+  "required_artifacts": [],
+  "modifications": [{"kind": "test_scope", "description": "Synthetic test used only to verify build-failure handling."}]
+}
